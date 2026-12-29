@@ -1,0 +1,13 @@
+* -text
+*.java text eol=lf
+*.gradle text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.bin binary
+*.mca binary
+*.dat binary
+*.ogg binary
+*.zip binary
+*.jar binary
+*.png binary
+*.jpg binary
