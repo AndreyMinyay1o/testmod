@@ -1,4 +1,4 @@
-"""Restore the untracked city and media assets of testmod 0.5.1."""
+"""Restore the untracked city and media assets of testmod 0.5.2."""
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory, NamedTemporaryFile
 from urllib.request import urlopen
@@ -8,9 +8,9 @@ from shutil import copyfileobj
 import argparse
 
 ROOT = Path(__file__).resolve().parent
-NAME = 'testmod-0.5.1-source.zip'
-URL = 'https://github.com/AndreyMinyay1o/testmod/releases/download/v0.5.1/' + NAME
-EXPECTED = '449f47293c220205271c7d5ef490104edbd2bcc5b7009d5cec813e84161fc157'
+NAME = 'testmod-0.5.2-source.zip'
+URL = 'https://github.com/AndreyMinyay1o/testmod/releases/download/v0.5.2/' + NAME
+EXPECTED = '94c5159c924f2ed200bc63cfdcbd525808ce54312d163f5fb61aaba88c112849'
 
 
 def sha(path):

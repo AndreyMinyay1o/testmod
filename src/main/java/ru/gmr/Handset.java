@@ -14,7 +14,7 @@ final class Handset extends Screen {
  static final int LIGHT=0xffeff8fc,BLUE=0xff5fe2ce,GRAY=0xffa4bac8,TILE=0xff22394d,HOT=0xff36566d,RED=0xffff9881;
  static Phone.View view;
  static final int W=184,H=226;
- static final String[] titles={"ГМР","GPS","Контакты","СМС","Курьер","Сообщение","Заказ","Отменить заказ?","Гараж","Стройка","Трамваи","Транспорт","Маршрут"};
+ static final String[] titles={"ГМР","GPS","Контакты","СМС","Курьер","Сообщение","Заказ","Отменить заказ?","Гараж","Стройка","Трамваи","Транспорт","Маршрут","Автосалон","Такси","Отмычка","Покупка"};
  static final String[] areas={"Рынок","Лента","Зал","Гимназия №69","Солнечный остров","Аттракционы","Горки","Автодром","Спавн","Велодвор","Два колеса","Апельсин","Сквер Пограничников","Школа №70","Пляж","Стройка","ТЭЦ","Энергетиков","Октябрьская"};
  static final int[][] coords={{-287,548},{-534,60},{-505,93},{63,299},{-1511,237},{-1706,179},{-1804,190},{-1692,153},{0,-1},{-233,-163},{-242,565},{-249,205},{-67,-85},{-63,346},{-1057,458},{-305,627},{-965,-389},{-418,-462},{670,-909}};
  static int area=-1,zoom=2,goalX,goalZ,routeX,routeZ,lastX,lastZ,refreshAt;
@@ -45,7 +45,7 @@ final class Handset extends Screen {
  }
  static void navigation(){
   var p=mc().player;if(p==null||f==null)return;
-  Phone.Goal job=f.delivery();
+  Phone.Goal job=activeGoal();
   if(!Objects.equals(job,previous)){
    previous=job;personal=job!=null;
    if(job!=null)pin(job.x(),job.z(),job.label());else pin(0,0,"");
@@ -55,6 +55,9 @@ final class Handset extends Screen {
   if(label.isEmpty()||calculating||p.age<refreshAt)return;
   int x=p.getBlockX(),z=p.getBlockZ();
   if(track!=null&&routeX==goalX&&routeZ==goalZ&&Math.abs(lastX-x)+Math.abs(lastZ-z)<6)return;
+  if(personal&&f.dash().fare()!=null&&f.dash().fare().aboard()){
+   track=driveTrail(f.dash().fare(),x,z);lastX=x;lastZ=z;refreshAt=p.age+8;routeX=goalX;routeZ=goalZ;return;
+  }
   int token=++serial,dx=goalX,dz=goalZ;calculating=true;refreshAt=p.age+26;lastX=x;lastZ=z;
   CompletableFuture.supplyAsync(()->RouteFinder.find(x,z,dx,dz)).whenComplete((t,e)->mc().execute(()->{
    if(token==serial){calculating=false;track=t;routeX=dx;routeZ=dz;}
@@ -83,7 +86,7 @@ final class Handset extends Screen {
   String dir=new String[]{"↑","↗","→","↘","↓","↙","←","↖"}[angle];
   int x=d.getScaledWindowWidth()-103,y=d.getScaledWindowWidth()<325?86:7;
   d.fill(x,y,x+96,y+36,0xed0b202e);d.fill(x,y,x+2,y+36,BLUE);
-  String t=personal&&f.delivery()!=null?(f.delivery().picked()?"Клиент":"Забрать"):"GPS";
+  String t=personal&&f.dash().fare()!=null?(f.dash().fare().aboard()?"Высадка":"Посадка"):personal&&f.delivery()!=null?(f.delivery().picked()?"Клиент":"Забрать"):"GPS";
   text(d,dir+"  "+t,x+7,y+4,BLUE);
   text(d,clip(label,83),x+7,y+15,LIGHT);text(d,clip(length(),84),x+7,y+25,GOLD);
  }
@@ -92,13 +95,14 @@ final class Handset extends Screen {
   left=(width-W)/2;top=(height-H)/2;field=new TextFieldWidget(textRenderer,left+10,top+95,W-20,20,Text.literal("Текст сообщения"));
   field.setMaxLength(110);addDrawableChild(field);field.visible=page==5;
  }
- void go(int next){page=next;offset=0;buttons.clear();field.visible=page==5;if(field.visible){field.setText("");setFocused(field);}else setFocused(null);}
- void back(){if(page==0)close();else go(switch(page){case 5->2;case 6,7->4;case 10,11->1;case 12->11;default->0;});}
+ void go(int next){shownAt=-1;sequence="";page=next;offset=0;buttons.clear();field.visible=page==5;if(field.visible){field.setText("");setFocused(field);}else setFocused(null);}
+ void back(){if(page==0)close();else go(switch(page){case 5->2;case 6,7->4;case 10,11->1;case 12->11;case 15,16->13;default->0;});}
  static String clip(String s,int w){
   if(mc().textRenderer.getWidth(s)<=w)return s;
   return mc().textRenderer.trimToWidth(s,w-7)+"…";
  }
  @Override public boolean keyPressed(int key,int scan,int mods){
+  if(page==15){int i=switch(key){case GLFW_KEY_A->0;case GLFW_KEY_S->1;case GLFW_KEY_D->2;case GLFW_KEY_F->3;default->-1;};if(i>=0){pressPad(i);return true;}}
   if(key==GLFW_KEY_ESCAPE){back();return true;}
   if(page==5&&key==GLFW_KEY_ENTER){sms();return true;}
   if(page!=5&&mobile.matchesKey(key,scan)){close();return true;}
@@ -219,14 +223,12 @@ final class Handset extends Screen {
    case 0->{
     at(d,12,32,"Общий счёт",GRAY);at(d,93,32,view.balance()+" ₽",GOLD);
     card(d,0,"GPS",BLUE,0);card(d,1,"Контакты",LIGHT,1);card(d,2,"СМС",GOLD,2);card(d,3,"Курьер",LIGHT,3);
-    if(view.goal()!=null)wide(d,153,"В пути · "+view.goal().label(),()->{personal=true;go(1);});
-    else if(!view.inbox().isEmpty())wide(d,153,"СМС · "+view.inbox().getFirst().split("\n")[0],()->go(3));
-    else at(d,14,158,"Новых сообщений нет",GRAY);
+    tile(d,10,153,80,19,"Автосалон",BLUE,()->go(13));tile(d,94,153,80,19,f.dash().fare()==null?"Такси":"В рейсе",GOLD,()->go(14));
     if(view.unlocked()){
      tile(d,10,176,80,18,"Гараж",LIGHT,()->go(8));tile(d,94,176,80,18,"Стройка",GOLD,()->go(9));
     }else wide(d,176,"Гараж  ·  "+Integer.bitCount(view.garage())+" / 8",()->go(8));
    }
-   case 1->map(d);
+   case 1->map(d);case 13,16->autoPage(d);case 14->taxiPage(d);case 15->puzzle(d);
    case 10->departures(d);case 11->roadBoard(d);case 12->lineBoard(d);
    case 2->{
     at(d,10,29,"Чат и точка на карте",GRAY);
@@ -310,6 +312,132 @@ final class Handset extends Screen {
    tile(d,89,180,85,17,"Конец смены",GOLD,()->send("leave"));
   }
  }
+ static net.minecraft.client.option.Perspective restore;
+ static void camera(net.minecraft.client.MinecraftClient c){
+  boolean riding=c.player!=null&&c.player.getVehicle() instanceof Actor a&&a.getType()==Gmr.CAR;
+  if(riding&&restore==null){
+   restore=c.options.getPerspective();
+   c.options.setPerspective(net.minecraft.client.option.Perspective.THIRD_PERSON_BACK);
+   c.player.setYaw(c.player.getVehicle().getYaw());c.player.setPitch(14);
+  }else if(!riding&&restore!=null){c.options.setPerspective(restore);restore=null;}
+ }
+ static void dashboard(DrawContext d){
+  if(!(mc().player.getVehicle() instanceof Actor a)||a.getType()!=Gmr.CAR)return;
+  var dash=f.dash();int right=d.getScaledWindowWidth()-7,top=d.getScaledWindowHeight()-84;
+  if(dash.driver()&&dash.fare()!=null&&a.getPos().squaredDistanceTo(dash.fare().kerb())<81){
+   d.fill(right-101,top-20,right,top-1,0xee0e1e2a);
+   text(d,Math.abs(dash.speed())>=4?"Пробел · тормоз":dash.fare().aboard()?"Высадка…":"Посадка…",right-95,top-16,GOLD);
+   d.fill(right-95,top-5,right-6,top-3,TILE);
+   d.fill(right-95,top-5,right-95+89*dash.dwell()/20,top-3,BLUE);
+  }
+  int speed=Math.abs(dash.speed());var model=Autos.CATALOG[VehicleCollision.index(a)];
+  d.fill(right-101,top,right,top+36,0xee0e1e2a);
+  d.fill(right-101,top,right-99,top+36,model.color());
+  text(d,model.name(),right-95,top+4,GOLD);
+  text(d,dash.driver()?(dash.speed()<0?"R  ":"D  ")+speed+" км/ч":"Пассажир",right-95,top+15,LIGHT);
+  d.fill(right-95,top+28,right-6,top+31,TILE);
+  d.fill(right-95,top+28,right-95+Math.min(89,89*speed/model.speed()),top+31,BLUE);
+ }
+ static Phone.Goal activeGoal(){
+  if(f==null)return null;
+  var order=f.dash().fare();
+  if(order==null)return f.delivery();
+  var pos=BlockPos.ofFloored(order.kerb());
+  return new Phone.Goal(-2,order.aboard(),order.stop().name(),pos.getX(),pos.getY(),pos.getZ());
+ }
+ static RouteFinder.Trail driveTrail(Autos.Fare fare,int x,int z){
+  var line=fare.route();int begin=line.calls[fare.from()].metre(),end=line.calls[fare.to()].metre();
+  int best=begin;double range=Double.MAX_VALUE;
+  for(int m=begin;m<=end;m+=2){
+   double d=Math.hypot(line.at(m,0)-x,line.at(m,2)-z);
+   if(d<range){best=m;range=d;}
+  }
+  int[] path=new int[end-best+1];
+  for(int m=best;m<=end;m++)path[m-best]=RouteFinder.index(MathHelper.floor(line.at(m,0)),MathHelper.floor(line.at(m,2)));
+  return new RouteFinder.Trail(path,(int)range+end-best);
+ }
+ int carIndex=8,shownAt=-1;String sequence="";
+ static final int[] TONES={0xff5fe2ce,0xffffb552,0xffa494ff,0xffff738a};
+ static final String[] KEYS={"A","S","D","F"};
+ void pressPad(int i){
+  var puzzle=view.auto().puzzle();
+  if(puzzle==null||client.player.age-shownAt<50||sequence.length()>=4)return;
+  sequence+=i;
+  if(sequence.length()==4){send("auto memory "+puzzle.id()+" "+sequence);close();}
+ }
+ void puzzle(DrawContext d){
+  var q=view.auto().puzzle();if(q==null){go(13);return;}
+  if(shownAt<0)shownAt=client.player.age;
+  int ticks=client.player.age-shownAt;
+  if(ticks>345){close();return;}
+  at(d,11,30,view.feedback(),GOLD);
+  at(d,11,47,ticks<50?"Запомни четыре знака":"Повтори по памяти",LIGHT);
+  for(int j=0;j<4;j++){
+   int i=ticks<50?q.pattern().charAt(j)-'0':j<sequence.length()?sequence.charAt(j)-'0':-1;
+   int x=left+12+j*41,y=top+66;
+   d.fill(x,y,x+36,y+27,TILE);d.fill(x,y+24,x+36,y+27,i<0?GRAY:TONES[i]);
+   center(d,i>=0?KEYS[i]:"?",x+18,y+9,i<0?GRAY:TONES[i]);
+   int pad=j;
+   tile(d,12+j*41,107,36,26,KEYS[j],ticks<50?GRAY:TONES[j],()->pressPad(pad));
+  }
+  d.fill(left+12,top+98,left+12+160*(345-ticks)/345,top+100,BLUE);
+  para(d,145,"Кнопки или A S D F. При ошибке отмычка сломается. Машина временная.",GRAY);
+ }
+ void vehicleArt(DrawContext d,int j,int color){
+  int x=left+91,y=top+76,l=(int)(VehicleCollision.L[j]*14),h=(int)(VehicleCollision.H[j]*19);
+  int rear=j==6||j==7||j==1||j==4?l-5:l*2/3;
+  d.fill(x-72,y+1,x+72,y+3,0xff041222);
+  d.fill(x-rear,y-h,x+l/4,y-15,color);
+  d.fill(x-rear+3,y-h+3,x-12,y-17,0xff365263);
+  d.fill(x-9,y-h+3,x+l/4-3,y-17,0xff6092a5);
+  for(int z=0;z<h-15;z++)d.fill(x+l/4,y-h+z,x+l/4+z+1,y-h+z+1,color);
+  d.fill(x-l,y-16,x+l,y-4,color);d.fill(x-l,y-7,x+l,y-4,0xff2a4150);
+  d.fill(x-l,y-14,x-l+7,y-10,0xffee565e);d.fill(x+l-8,y-14,x+l,y-10,0xfffff0b2);
+  if(j==5){d.fill(x-8,y-h-4,x+4,y-h,GOLD);for(int k=-3;k<4;k++)d.fill(x+k*5,y-14,x+k*5+3,y-11,0xff0f1721);}
+  for(int side:new int[]{-1,1}){
+   int ax=x+side*(l-15);d.fill(ax-8,y-12,ax+8,y,0xff08101d);d.fill(ax-6,y-14,ax+6,y+2,0xff08101d);
+   d.fill(ax-4,y-10,ax+4,y-2,0xffa0b7bc);d.fill(ax-2,y-8,ax+2,y-4,TILE);
+  }
+ }
+ void autoPage(DrawContext d){
+  var a=view.auto();int k=carIndex;var m=Autos.CATALOG[k];boolean have=(a.mask()&(1<<k))!=0;
+  if(page==16){
+   at(d,12,30,"Общий счёт   "+view.balance()+" ₽",GOLD);
+   vehicleArt(d,k,m.color());at(d,12,90,m.name()+"   "+m.price()+" ₽",LIGHT);
+   para(d,106,"Покупка спишет деньги команды. Каждый игрок сможет вызвать своё авто.",GRAY);
+   wide(d,163,"Купить за "+m.price()+" ₽",()->send("auto buy "+k));wide(d,183,"Вернуться",()->go(13));return;
+  }
+  at(d,10,27,view.feedback().isEmpty()?"Общий счёт   "+view.balance()+" ₽":view.feedback(),GOLD);
+  vehicleArt(d,k,m.color());
+  tile(d,10,82,23,17,"‹",BLUE,()->carIndex=(carIndex+8)%9);
+  center(d,m.name()+"  "+(k+1)+"/9",left+92,top+86,LIGHT);
+  tile(d,151,82,23,17,"›",BLUE,()->carIndex=(carIndex+1)%9);
+  at(d,11,104,m.speed()+" км/ч  ·  "+(have?"В гараже":m.price()+" ₽"),have?BLUE:GRAY);
+  wide(d,118,have?"Вызвать машину":"Оформить покупку",()->{if(have){send("auto call "+k);close();}else go(16);});
+  tile(d,10,138,80,17,"Убрать",a.active()<0?GRAY:LIGHT,()->send("auto park"));
+  tile(d,94,138,80,17,"К машине",BLUE,()->{send("auto near");close();});
+  tile(d,10,158,164,18,"Отмычка 150 ₽  ·  "+a.picks()+" шт.",GOLD,()->send("auto pick"));
+  at(d,10,182,a.active()<0?"B рядом с автомобилем":"На улице · "+Autos.CATALOG[a.active()].name(),GRAY);
+ }
+ void taxiPage(DrawContext d){
+  var a=view.auto();var order=f.dash().fare();
+  at(d,11,29,"Поездок "+a.done()+"  ·  "+a.paid()+" ₽",GOLD);
+  if(order==null){
+   at(d,12,49,"Такси ГМР",LIGHT);
+   para(d,66,"Своя машина или авто парка. Парк берёт 15% от суммы заказа. За поездку дают 55 XP.",GRAY);
+   at(d,11,128,"245 ₽ + 0,68 ₽ за метр",BLUE);
+   at(d,11,144,view.feedback().isEmpty()?"Остановись у метки на 1 с":view.feedback(),GOLD);
+   wide(d,161,"Вызов · начать смену",()->{send("auto taxi");close();});
+   wide(d,181,"Автосалон",()->go(13));
+  }else{
+   at(d,11,48,order.rider()+"  ·  "+order.distance()+" м",LIGHT);
+   para(d,64,order.point(order.from()).name()+" → "+order.point(order.to()).name(),BLUE);
+   at(d,11,104,"До бонусов "+(a.fleet()?order.price()*85/100:order.price())+" ₽",GOLD);
+   para(d,118,order.aboard()?"Остановись у финиша на секунду.":"Остановись у метки, чтобы посадить клиента.",LIGHT);
+   wide(d,161,"К заказу · GPS",()->{personal=true;go(1);});
+   tile(d,10,181,164,17,"Отменить заказ",RED,()->send("auto cancel"));
+  }
+ }
  void map(DrawContext d){
   int x=left+10,y=top+28,w=W-20,h=78;
   int sc=1<<(zoom-1),cx=client.player.getBlockX(),cz=client.player.getBlockZ();
@@ -329,7 +457,7 @@ final class Handset extends Screen {
   buttons.add(new Tap(x,y,w,h,()->{personal=false;pin((u+(mx-x)*sc)*2-3552,(v+(my-y)*sc)*2-1376,"Моя метка");}));
   at(d,10,110,label.isEmpty()?"Нажми на карту":label+" · "+length(),GOLD);
   tile(d,10,123,51,17,"Сюжет",BLUE,()->{personal=false;pin(f.x(),f.z(),"Сюжет");});
-  tile(d,64,123,54,17,"Заказ",view.goal()==null?GRAY:BLUE,()->{if(view.goal()!=null){personal=true;pin(view.goal().x(),view.goal().z(),view.goal().label());}});
+  tile(d,64,123,54,17,"Заказ",activeGoal()==null?GRAY:BLUE,()->{var job=activeGoal();if(job!=null){personal=true;pin(job.x(),job.z(),job.label());}});
   tile(d,121,123,25,17,"+",LIGHT,()->zoom=Math.max(1,zoom-1));tile(d,149,123,25,17,"−",LIGHT,()->zoom=Math.min(4,zoom+1));
   tile(d,10,143,28,17,"‹",LIGHT,()->place(-1));tile(d,41,143,99,17,area<0?"Локации":areas[area],LIGHT,()->place(1));tile(d,143,143,31,17,"›",LIGHT,()->place(1));
   wide(d,163,"Найти ближайший зал",this::nearestGym);

@@ -190,14 +190,14 @@ final class Traffic {
    if(!car&&waiting(r,pos,dir)){r.speed=0;continue;}
    boolean brake=false;
    if(car){
-    for(var v:world.getEntitiesByClass(Actor.class,a.getBoundingBox().expand(14,3,14),q->q.getType()==Gmr.TRAM)){
+    for(var v:world.getEntitiesByClass(Actor.class,a.getBoundingBox().expand(14,3,14),q->q.getType()==Gmr.TRAM||q.getType()==Gmr.CAR&&!q.isRemoved()&&Gmr.game!=null&&Gmr.game.autos.byCar(q)!=null)){
      for(double f=3;f<6;f+=1.2){
       double rad=Math.toRadians(v.getYaw()),dx=pos.x+dir.x*f-v.getX(),dz=pos.z+dir.z*f-v.getZ();
       if(Math.abs(-dx*Math.sin(rad)+dz*Math.cos(rad))<VehicleCollision.len(v)+.78&&Math.abs(dx*Math.cos(rad)+dz*Math.sin(rad))<VehicleCollision.width(v)+.85){brake=true;break;}
      }
     }
     if(!brake&&VehicleCollision.parkedAt(Box.of(pos.add(dir.multiply(3.35)),1.54,1.64,1.54),null))brake=true;
-    for(var player:world.getPlayers())if(!player.isSpectator()&&ahead(pos,dir,player.getPos(),5.3)){brake=true;break;}
+    for(var player:world.getPlayers())if(!player.isSpectator()&&player.getVehicle()!=a&&ahead(pos,dir,player.getPos(),5.3)){brake=true;break;}
     if(!brake)for(Run b:active){
      if(b==r||b.actor.isRemoved()||b.actor.squaredDistanceTo(a)>54||!ahead(pos,dir,b.actor.getPos(),b.lane.kind==CAR?6.35:3.85))continue;
      if(b.lane.kind==CAR){

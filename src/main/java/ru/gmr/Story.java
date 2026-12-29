@@ -46,6 +46,7 @@ public final class Story {
  public Set<String> received=new HashSet<>();
  public static final long WAIT=1_200_000L;
  public StreetRules street=new StreetRules();
+ public int autoMask,taxiTrips,taxiRevenue;
  public Delivery phone=new Delivery();
  public int cleanup=0;
  public Set<Long> mastered=new HashSet<>();

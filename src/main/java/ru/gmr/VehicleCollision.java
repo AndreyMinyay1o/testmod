@@ -24,13 +24,21 @@ public final class VehicleCollision {
  static double height(Actor a){return a.getType()==Gmr.CAR?H[index(a)]:a.style()==98?2.36:a.style()>=200?(RoadLine.of(a.style()).kind==2?2.67:3.1):3.22;}
  static long key(int x,int z){return ((long)x<<32)^(z&0xffffffffL);}
  static int cell(double x){return MathHelper.floor(x)>>4;}
+ record Space(int id,Vec3d pos,float yaw,int model){}
+ static final List<Space> spaces=new ArrayList<>();
+ static Set<Integer> clientMissing=Set.of();
+ static final Map<Box,Integer> parkingSlot=new IdentityHashMap<>();
+ static int paint(double x,double z){int value=(int)Math.floor(x*34+z*82)*0x45d9f3b;return value^(value>>>16);}
  static final Map<Long,List<Box>> parked=new HashMap<>();
  static {
   try(var f=new BufferedReader(new InputStreamReader(VehicleCollision.class.getResourceAsStream("/parked.csv")))){
    for(String line:f.lines().toList()){
     var p=line.split(",");double x=Double.parseDouble(p[0]),y=Double.parseDouble(p[1]),z=Double.parseDouble(p[2]),yaw=Double.parseDouble(p[3]);
     int k=Integer.parseInt(p[4]);
-    hull(parked.computeIfAbsent(key(cell(x),cell(z)),i->new ArrayList<>()),null,x,y,z,yaw,0,L[k]*.5,W[k]*.5,H[k]);
+    var boxes=parked.computeIfAbsent(key(cell(x),cell(z)),i->new ArrayList<>());int start=boxes.size();
+    hull(boxes,null,x,y,z,yaw,0,L[k]*.5,W[k]*.5,H[k]);
+    for(int i=start;i<boxes.size();i++)parkingSlot.put(boxes.get(i),spaces.size());
+    spaces.add(new Space(spaces.size(),new Vec3d(x,y,z),(float)yaw,k));
    }
   }catch(IOException e){throw new ExceptionInInitializerError(e);}
  }
@@ -44,10 +52,26 @@ public final class VehicleCollision {
    if(test==null||test.intersects(box))out.add(box);
   }
  }
- static boolean parkedAt(Box box,List<Box> result){
+ static Space aimed(Vec3d eye,Vec3d end,Set<Integer> hidden){
+  Space found=null;double best=eye.squaredDistanceTo(end);
+  for(int x=cell(eye.x-8);x<=cell(eye.x+8);x++)for(int z=cell(eye.z-8);z<=cell(eye.z+8);z++){
+   var group=parked.get(key(x,z));if(group==null)continue;
+   for(var box:group){
+    int slot=parkingSlot.get(box);if(hidden.contains(slot))continue;
+    var hit=box.raycast(eye,end);
+    if(hit.isEmpty())continue;
+    double d=eye.squaredDistanceTo(hit.get());
+    if(d<best){best=d;found=spaces.get(slot);}
+   }
+  }
+  return found;
+ }
+ static boolean blocked(Box box,Set<Integer> missing,int except){return parkedAt(box,null,missing,except);}
+ static boolean parkedAt(Box box,List<Box> result){return parkedAt(box,result,Gmr.game==null?Set.of():Gmr.game.autos.missing,-1);}
+ static boolean parkedAt(Box box,List<Box> result,Set<Integer> missing,int except){
   for(int i=cell(box.minX-3);i<=cell(box.maxX+3);i++)for(int j=cell(box.minZ-3);j<=cell(box.maxZ+3);j++){
    var group=parked.get(key(i,j));if(group==null)continue;
-   for(var b:group)if(b.intersects(box)){if(result==null)return true;result.add(b);}
+   for(var b:group)if(b.intersects(box)&&parkingSlot.get(b)!=except&&!missing.contains(parkingSlot.get(b))){if(result==null)return true;result.add(b);}
   }
   return false;
  }
@@ -56,7 +80,7 @@ public final class VehicleCollision {
   if(e instanceof Actor a&&(a.getType()==Gmr.TRAM||a.getType()==Gmr.CAR))return original;
   World w=e.getWorld();
   if(w.getRegistryKey()!=World.OVERWORLD||!(w.isClient()?client:Gmr.game!=null&&w==Gmr.game.w))return original;
-  List<Box> add=new ArrayList<>();parkedAt(query,add);
+  List<Box> add=new ArrayList<>();parkedAt(query,add,w.isClient()?clientMissing:Gmr.game.autos.missing,-1);
   for(var v:w.getEntitiesByClass(Actor.class,query.expand(7.5,3.5,7.5),a->(a.getType()==Gmr.TRAM||a.getType()==Gmr.CAR)&&!a.isRemoved()&&e.getVehicle()!=a)){
    hull(add,query,v.getX(),v.getY(),v.getZ(),v.getYaw(),v.getPitch(),len(v),width(v),height(v));
   }

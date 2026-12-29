@@ -39,6 +39,7 @@ public final class Game {
  final Map<UUID,String> lastFrame=new HashMap<>();
  final Transit transit=new Transit(this); final Chapter chapter=new Chapter(this);
  final IslandRun island=new IslandRun(this);
+ final Autos autos=new Autos(this);
  final Cycles cycles=new Cycles(this);
  final MapFix repairs;
  final Park park=new Park(this); final Encounter encounters=new Encounter(this); final Phone phone=new Phone(this); final Traffic traffic; final Yard yard;
@@ -131,7 +132,7 @@ public final class Game {
   }
  }
  void reset(){
-  skills.clear();favors.clear();combat.clear();chapter.clear();transit.clear();island.clear();cycles.reset();phone.clear();for(var p:players())phone.removeParcel(p);
+  skills.clear();favors.clear();combat.clear();chapter.clear();transit.clear();island.clear();cycles.reset();autos.reset();phone.clear();for(var p:players())phone.removeParcel(p);
   for(int i=0;i<6;i++)remove(i);encounters.reset();s=new Story();quiet=tick+60;greeted=false;retreat=0;for(var p:players())district.close(p);
   for(var p:players()){island.inventory(p);clearFood(p);for(int i=0;i<p.getInventory().size();i++)if(club(p.getInventory().getStack(i)))p.getInventory().setStack(i,ItemStack.EMPTY);bonus(p);home(p);}
   save();all("Глава начата заново.");syncAll();
@@ -175,7 +176,7 @@ public final class Game {
   else if(s.stage==DONE)tip="Ищи задания у местных с меткой ✦";
   else tip="ПКМ по персонажу";
   if(favors.active())tip="Поручение района · /gmr cancel для отмены";
-  var fr=new Gmr.Frame(favors.active()?favors.goal():s.late()?chapter.objective(p):s.objective(),s.respect,s.strength(id(p)),(s.stage.ordinal()>=SCHOOL.ordinal()?s.balance(id(p)):s.money()),s.stage.ordinal(),s.line,total,s.serial,who,words,leader,id(p).equals(s.leader),a.getX(),a.getY(),a.getZ(),s.bins,4-Integer.bitCount(s.defeated),s.arc.learned?"Чутьё":"",s.arc.cool(id(p),w.getTime()),tip,encounters.visible(),phone.goal(p),players().stream().filter(this::here).map(this::id).filter(u->s.phone.get(u).member).sorted().toList(),players().stream().filter(this::here).filter(chapter::loaded).map(this::id).sorted().toList(),skills.view(p));
+  var fr=new Gmr.Frame(favors.active()?favors.goal():s.late()?chapter.objective(p):s.objective(),s.respect,s.strength(id(p)),(s.stage.ordinal()>=SCHOOL.ordinal()?s.balance(id(p)):s.money()),s.stage.ordinal(),s.line,total,s.serial,who,words,leader,id(p).equals(s.leader),a.getX(),a.getY(),a.getZ(),s.bins,4-Integer.bitCount(s.defeated),s.arc.learned?"Чутьё":"",s.arc.cool(id(p),w.getTime()),tip,encounters.visible(),phone.goal(p),players().stream().filter(this::here).map(this::id).filter(u->s.phone.get(u).member).sorted().toList(),players().stream().filter(this::here).filter(chapter::loaded).map(this::id).sorted().toList(),skills.view(p),autos.dash(p));
   String data=JSON.toJson(fr);
   if(!data.equals(lastFrame.get(p.getUuid()))&&ServerPlayNetworking.canSend(p,Gmr.Sync.ID)){
    ServerPlayNetworking.send(p,new Gmr.Sync(data));lastFrame.put(p.getUuid(),data);
@@ -227,6 +228,7 @@ public final class Game {
  }
  void interact(ServerPlayerEntity p,Actor a){
   if(!here(p)||encounters.down(p)||s.line>=0||p.squaredDistanceTo(a)>26)return;
+  if(a.getType()==Gmr.CAR){autos.enter(p,a);return;}
   if(favors.interact(p,a))return;
   if(transit.board(p,a)||chapter.interact(p,a)||island.interact(p,a))return;
   int i=a.style();
@@ -341,7 +343,7 @@ public final class Game {
   msg(p,"Начислено "+amount+" ₽. Баланс "+s.balance(id(p))+" ₽. Команда не меняет заработок для Акима.");
  }
  void tick(){
-  tick++;skills.tick();combat.tick();park.tick();cycles.tick();if(players().isEmpty())return;
+  tick++;skills.tick();combat.tick();park.tick();cycles.tick();autos.tick();if(players().isEmpty())return;
   if((tick&3)==1)repairs.tick(w);
   if(tick%10==0 && s.stage.ordinal()>=PARKING.ordinal())for(var q:players())takeStick(q);
   if(s.stage==REUNION&&!reunionAlert){

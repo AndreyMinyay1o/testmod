@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 final class Phone {
  record Contact(String id,String name,int x,int z){}
  record Goal(int order,boolean picked,String label,int x,int y,int z){}
- record View(boolean open,int page,int balance,int done,int earned,boolean member,Goal goal,List<Integer> choices,List<Contact> contacts,List<String> inbox,int garage,boolean unlocked,boolean working,boolean carrying,int loads,int paid,boolean rented,String feedback){}
+ record View(boolean open,int page,int balance,int done,int earned,boolean member,Goal goal,List<Integer> choices,List<Contact> contacts,List<String> inbox,int garage,boolean unlocked,boolean working,boolean carrying,int loads,int paid,boolean rented,String feedback,Autos.Info auto){}
  final Game g;
  final Map<String,List<Integer>> offers=new HashMap<>();
  final Map<String,Integer> sent=new HashMap<>();
@@ -83,7 +83,7 @@ final class Phone {
   for(var q:g.players())if(q!=p&&g.here(q)&&list.size()<14)list.add(new Contact(g.id(q),q.getName().getString(),q.getBlockX(),q.getBlockZ()));
   var a=account(p);
   var v=new View(open,page,g.s.balance(g.id(p)),a.completed,a.revenue,a.member,goal(p),
-   a.member&&a.job()==null?offers.computeIfAbsent(g.id(p),key->choose(p)):List.of(),list,a.messages,g.cycles.mask(p),g.chapter.jobOpen(),g.chapter.shift(p).working,g.chapter.loaded(p),g.chapter.shift(p).loads,g.chapter.shift(p).paid,a.rented,msg);
+   a.member&&a.job()==null?offers.computeIfAbsent(g.id(p),key->choose(p)):List.of(),list,a.messages,g.cycles.mask(p),g.chapter.jobOpen(),g.chapter.shift(p).working,g.chapter.loaded(p),g.chapter.shift(p).loads,g.chapter.shift(p).paid,a.rented,msg,g.autos.info(p));
   ServerPlayNetworking.send(p,new Gmr.Mobile(Game.JSON.toJson(v)));
  }
  boolean available(ServerPlayerEntity p){return g.here(p)&&g.s.line<0&&!g.encounters.down(p)&&!g.district.open.containsKey(p.getUuid());}
@@ -94,6 +94,8 @@ final class Phone {
   if(cmd.equals("sense")){g.chapter.sense(p);return;}
   if(cmd.length()==6&&cmd.startsWith("ride ")){g.cycles.mount(p,cmd.charAt(5)-'0');return;}
   int tick=g.tick;if(tick<sent.getOrDefault(id,0))return;sent.put(id,tick+3);
+  if(cmd.startsWith("auto ")){g.autos.action(p,cmd.substring(5));return;}
+  if((cmd.startsWith("take ")||cmd.equals("site"))&&g.autos.info(p).fare()!=null){show(p,true,14,"Сначала заверши рейс");return;}
   String[] args=cmd.split(" ",3);
   String reply="";int page=4;
   switch(args[0]){

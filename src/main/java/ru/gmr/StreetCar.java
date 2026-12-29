@@ -14,7 +14,7 @@ public final class StreetCar extends EntityRenderer<Actor> {
  static final Identifier PAINT=Gmr.id("textures/entity/vehicles.png");
  static final RenderLayer LAYER=RenderLayer.getEntityCutoutNoCull(PAINT);
  record Part(float y,float z,float[] vertices){}
- record StaticCar(double x,double y,double z,int yaw,int model,Box box){}
+ record StaticCar(double x,double y,double z,int yaw,int model,Box box,int slot){}
  static final Part[][][] PARTS=new Part[9][3][3];
  static final Map<Long,List<StaticCar>> PARKING=new HashMap<>();
  static long area(int x,int z){return ((long)x<<32)^(z&0xffffffffL);}
@@ -27,10 +27,10 @@ public final class StreetCar extends EntityRenderer<Actor> {
     lod[j]=new Part(y,z,data);
    }
    if(f.read()!=-1)throw new IOException("Unexpected trailing fleet data");
-   for(String line:r.lines().toList()){
+   int slot=0;for(String line:r.lines().toList()){
     var a=line.split(",");double x=Double.parseDouble(a[0]),y=Double.parseDouble(a[1]),z=Double.parseDouble(a[2]);
     long id=area(MathHelper.floor(x)>>5,MathHelper.floor(z)>>5);
-    PARKING.computeIfAbsent(id,k->new ArrayList<>()).add(new StaticCar(x,y,z,Integer.parseInt(a[3]),Integer.parseInt(a[4]),new Box(x-2.6,y-.4,z-2.6,x+2.6,y+2.6,z+2.6)));
+    PARKING.computeIfAbsent(id,k->new ArrayList<>()).add(new StaticCar(x,y,z,Integer.parseInt(a[3]),Integer.parseInt(a[4]),new Box(x-2.6,y-.4,z-2.6,x+2.6,y+2.6,z+2.6),slot++));
    }
   }catch(IOException e){throw new ExceptionInInitializerError(e);}
  }
@@ -73,6 +73,7 @@ public final class StreetCar extends EntityRenderer<Actor> {
   for(int a=x-n;a<=x+n;a++)for(int b=z-n;b<=z+n;b++){
    var group=PARKING.get(area(a,b));if(group==null)continue;
    for(var p:group){
+    if(VehicleCollision.clientMissing.contains(p.slot))continue;
     double d=eye.squaredDistanceTo(p.x,p.y,p.z);
     if(d>Skyline.parkRadius2||!ctx.frustum().isVisible(p.box))continue;
     var where=BlockPos.ofFloored(p.x,p.y+.5,p.z);if(!w.isChunkLoaded(where))continue;
@@ -84,9 +85,11 @@ public final class StreetCar extends EntityRenderer<Actor> {
  }
  @Override public void render(Actor a,float yaw,float tick,MatrixStack m,VertexConsumerProvider b,int light){
   if(CityView.ULTRA&&Skyline.drawn.contains(a.getId()))return;
+  var mc=MinecraftClient.getInstance();
+  if(mc.player!=null&&mc.player.getVehicle()==a&&mc.options.getPerspective().isFirstPerson())return;
   double dist=dispatcher.getSquaredDistanceToCamera(a);
   float wheel=a.wheelTravel+(float)Math.hypot(a.getX()-a.prevX,a.getZ()-a.prevZ)*tick;
   long time=a.getWorld().getTimeOfDay()%24000;
-  draw(m,b.getBuffer(LAYER),light,MathHelper.clamp(a.style()-12,0,8),yaw,a.getPitch(tick),wheel,dist,a.getUuid().hashCode(),time>=12500&&time<23500||a.getWorld().isRaining());
+  draw(m,b.getBuffer(LAYER),light,MathHelper.clamp(a.style()-12,0,8),yaw,a.getPitch(tick),wheel,dist,a.paint(),time>=12500&&time<23500||a.getWorld().isRaining());
  }
 }

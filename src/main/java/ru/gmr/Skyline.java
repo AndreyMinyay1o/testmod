@@ -22,7 +22,22 @@ final class Skyline {
  static ShaderProgram shader;
  record Tile(VertexBuffer v,float x,float z){}
  static final List<Tile> tiles=new ArrayList<>();
- static VertexBuffer streets,moving;
+ static VertexBuffer streets,moving,parkBuffer;
+ static Set<Integer> parkedMask=Set.of();
+ static int makePark(boolean test){
+  if(parkBuffer!=null){parkBuffer.close();parkBuffer=null;}
+  parkedMask=VehicleCollision.clientMissing;
+  int count=0;
+  try(var a=new BufferAllocator(2<<20)){
+   var b=start(a);
+   for(var group:StreetCar.PARKING.values())for(var p:group){
+    count++;if(parkedMask.contains(p.slot()))continue;
+    car(b,(float)p.x(),(float)p.y(),(float)p.z(),p.yaw(),p.model(),StreetCar.parkingSeed(p.x(),p.z()),0xfd000000);
+   }
+   var data=b.endNullable();if(data!=null)parkBuffer=upload(data,test);
+  }
+  return count;
+ }
  static boolean loaded,failed;
  static final int[] colors={0xecece7,0x30333c,0x969fa7,0x3b5f82,0x8c3135,0xcacfd3,0x345458,0x485564,0x927e70,0xd8dad1,0x4d4949,0x8c9393,0x263c61,0x9c4532,0x566954,0x49394b};
  record Car(int id,int model,int seed,Vec3d pos,float yaw){}
@@ -59,7 +74,7 @@ final class Skyline {
  static void release(){
   for(Tile t:tiles)t.v.close();tiles.clear();
   if(streets!=null)streets.close();if(moving!=null)moving.close();
-  streets=moving=null;loaded=false;
+  if(parkBuffer!=null)parkBuffer.close();parkBuffer=null;streets=moving=null;loaded=false;
  }
  static void v(BufferBuilder b,float x,float y,float z,int c){b.vertex(x,y,z).color(c);}
  static int color(byte[] a,int i){return 0xff000000|((a[i]&255)<<16)|((a[i+1]&255)<<8)|(a[i+2]&255);}
@@ -117,9 +132,7 @@ final class Skyline {
      paint++;
     }
    }
-   for(var group:StreetCar.PARKING.values())for(var p:group){
-    car(b,(float)p.x(),(float)p.y(),(float)p.z(),p.yaw(),p.model(),StreetCar.parkingSeed(p.x(),p.z()),0xfd000000);cars++;
-   }
+   cars=makePark(test);
    streets=upload(b.end(),test);
    System.out.println("[GMR] Ultra skyline "+cells+" cells / "+paint+" paint quads / "+cars+" parked");
    if(cars!=1763||paint!=26471||cells!=912323)throw new IOException("Incomplete LOD layers");
@@ -174,6 +187,8 @@ final class Skyline {
   try{
    for(var t:tiles)if(visible.testAab(t.x,42,t.z,t.x+256,178,t.z+256)){t.v.bind();t.v.draw(model,proj,shader);}
    streets.bind();streets.draw(model,proj,shader);
+   if(!parkedMask.equals(VehicleCollision.clientMissing))makePark(false);
+   if(parkBuffer!=null){parkBuffer.bind();parkBuffer.draw(model,proj,shader);}
    if(!now.isEmpty()&&w.getTime()-received<40)try(var alloc=new BufferAllocator(1<<17)){
     var b=start(alloc);
     float f=MathHelper.clamp((w.getTime()-received+dt)/4f,0,1);

@@ -28,7 +28,7 @@ final class Combat {
  static final int[][] SHAPES={{3,4,8},{0,9,6},{4,5,8},{7,4,2},{1,0,5}};
  static final String[] CLUE={"уйди с линии","жди повтор","обойди сбоку","контратака после блока","следи за кольцом"};
  static final class Wind {
-  int since,next,turn,move,mod,phase,wind,age,lock,bonus,echo,step,boss=-1;
+  int since,next,turn,move,mod,phase,wind,age,lock,bonus,echo,step,rest,boss=-1;
   double radius;
   Vec3d from,to,bullet;
   String title,tail;
@@ -36,12 +36,36 @@ final class Combat {
   final Set<UUID> grazed=new HashSet<>();
  }
  final Map<Actor,Wind> states=new HashMap<>();
+ // Ticks of combat time. A group shares breathing room, even when it swaps targets.
+ static final int GROUP_GAP=100, STATUS_GAP=260;
+ record Telegraph(int start,UUID player,Vec3d origin,Vec3d target,int move){}
+ final Deque<Telegraph> recent=new ArrayDeque<>();
+ static int opening(int id,int boss){return boss>=0?60:80+10*Math.floorMod(id,5);}
+ static int recovery(int id,int boss,int phase,int turn){
+  if(boss>=0)return 180-20*phase;
+  return 260+20*Math.floorMod(id*3+turn*2,5);
+ }
+ boolean crowded(Actor n,ServerPlayerEntity p,int move){
+  for(var x:recent){
+   int gap=move<=1 && x.move==move ? STATUS_GAP : GROUP_GAP;
+   if(g.tick-x.start>=gap)continue;
+   if(x.player.equals(p.getUuid())||p.squaredDistanceTo(x.target)<=20*20||n.squaredDistanceTo(x.origin)<=20*20)return true;
+  }
+  return false;
+ }
  record Wound(Actor who,int time){}
  final Map<UUID,Wound> wounds=new HashMap<>();
  ServerBossBar bar;int shown=-1;
- void clear(){if(bar!=null)bar.clearPlayers();bar=null;shown=-1;states.clear();wounds.clear();}
+ void clear(){if(bar!=null)bar.clearPlayers();bar=null;shown=-1;states.clear();wounds.clear();recent.clear();}
  void tick(){
-  states.entrySet().removeIf(q->q.getKey().isRemoved()||g.tick-q.getValue().since>50);
+  while(!recent.isEmpty()&&g.tick-recent.peekFirst().start>=STATUS_GAP)recent.removeFirst();
+  states.entrySet().removeIf(q->{
+   Wind w=q.getValue();
+   if(q.getKey().isRemoved())return true;
+   // Do not resume a stale attack when sight or the target returns.
+   if(w.running&&g.tick-w.since>20)w.running=false;
+   return g.tick-w.since>50&&g.tick>=w.next;
+  });
   if(g.s.stage!=BOUT&&bar!=null){bar.clearPlayers();bar=null;shown=-1;}
   for(var it=wounds.entrySet().iterator();it.hasNext();){
    var e=it.next();var p=g.server.getPlayerManager().getPlayer(e.getKey());var w=e.getValue();
@@ -90,7 +114,7 @@ final class Combat {
  }
  boolean cast(Actor n,ServerPlayerEntity p,int id,int boss){
   if(g.skills.sealed(n))return false;
-  Wind w=states.computeIfAbsent(n,a->{var f=new Wind();f.next=g.tick+(boss>=0?15:19+(id%5)*7);return f;});
+  Wind w=states.computeIfAbsent(n,a->{var f=new Wind();f.next=g.tick+opening(id,boss);return f;});
   w.boss=boss;w.since=g.tick;
   if(w.lock>g.tick){n.getNavigation().stop();return true;}
   if(!w.running){
@@ -108,6 +132,11 @@ final class Combat {
    }else{w.move=w.turn%3==1?1:4;w.title=BASE[w.move];}
    int m=w.move;
    if((m==2||m==5||m==7||m==9||m==10)&&n.squaredDistanceTo(p)>14)return false;
+   if(crowded(n,p,m))return false;
+   recent.addLast(new Telegraph(g.tick,p.getUuid(),n.getPos(),p.getPos(),m));
+   w.rest=recovery(id,boss,phase,w.turn);
+   // Reserve the cooldown even if a parry interrupts the wind-up.
+   w.next=g.tick+w.rest;
    w.phase=phase;w.from=n.getPos();w.to=p.getPos();w.age=0;w.turn++;
    w.wind=boss>=0?24-3*phase+(m==4?3:0):w.tail==null?17:28+w.mod%4;
    w.radius=(m==2||m==5?3.15:m==0?1.98:m==1?1.24:m==7?2.54:1.75)+.065*w.mod;
@@ -174,7 +203,7 @@ final class Combat {
   if(w.mod==10)n.setVelocity(w.from.subtract(w.to).multiply(1,0,1).normalize().multiply(.34).add(0,.13,0));
   w.running=false;w.lock=g.tick+(w.boss<0?10:17-w.phase*2);
   w.bonus=w.grazed.isEmpty()?w.lock+7:w.lock;
-  w.next=g.tick+(w.boss>=0?55-8*w.phase:94+w.mod*3);
+  w.next=g.tick+w.rest;
   n.waitTicks=Math.max(n.waitTicks,14);
  }
  void strike(Wind w,Actor n,Vec3d center){

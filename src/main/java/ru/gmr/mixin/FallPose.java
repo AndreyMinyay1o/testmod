@@ -11,6 +11,7 @@ import ru.gmr.GmrClient;
 abstract class FallPose {
  @Inject(method={"setupTransforms(Lnet/minecraft/client/network/AbstractClientPlayerEntity;Lnet/minecraft/client/util/math/MatrixStack;FFFF)V","method_4212(Lnet/minecraft/class_742;Lnet/minecraft/class_4587;FFFF)V"},at=@At("HEAD"),cancellable=true,remap=false)
  private void gmr$lieDown(AbstractClientPlayerEntity p,MatrixStack m,float progress,float yaw,float dt,float scale,CallbackInfo info){
+  if(p.getVehicle()!=null&&p.getVehicle().getType()==ru.gmr.Gmr.CAR){m.scale(.001f,.001f,.001f);info.cancel();return;}
   if(!GmrClient.knocked(p.getUuidAsString()))return;
   m.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180-yaw));
   m.translate(0,.29f,-.89f);

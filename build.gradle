@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'ru.gmr'
-version = '1.4.1'
+version = '1.4.2'
 
 repositories {
     mavenCentral()
@@ -59,7 +59,7 @@ jar {
 }
 
 remapJar {
-    archiveFileName = "testmod-0.5.1-" + profile + ".jar"
+    archiveFileName = "testmod-0.5.2-" + profile + ".jar"
 }
 
 ['TestArc','TestSlots'].each { suite ->

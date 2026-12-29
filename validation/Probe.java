@@ -3,11 +3,12 @@ public class Probe implements net.fabricmc.loader.api.entrypoint.PreLaunchEntryp
  public void onPreLaunch(){
   try{
    ClassLoader loader=getClass().getClassLoader();
-   for(String n:new String[]{"net.minecraft.class_1007","ru.gmr.GmrClient","ru.gmr.Combat","ru.gmr.Tester","ru.gmr.TesterScreen","ru.gmr.TalentScreen","ru.gmr.Skills","ru.gmr.SkillBook","ru.gmr.Radio","ru.gmr.StreetSound","ru.gmr.Favors","net.combat_roll.client.Keybindings","ru.gmr.Skyline","ru.gmr.DistantTraffic","ru.gmr.DistrictView","ru.gmr.Park","ru.gmr.RoadLine","ru.gmr.QuestLab","ru.gmr.Buses","ru.gmr.TramRenderer","ru.gmr.VehicleCollision","net.minecraft.class_591","ru.gmr.Cycles","ru.gmr.IslandRun","ru.gmr.CycleRenderer","ru.gmr.Traffic","ru.gmr.MapFix","ru.gmr.GmrClient$Person","ru.gmr.StreetCar","ru.gmr.Arrival","ru.gmr.Activity","ru.gmr.Handset","ru.gmr.Encounter","ru.gmr.CourierOutfit","ru.gmr.ImpactFX","ru.gmr.Slots","ru.gmr.StreetProps","ru.gmr.Phone","ru.gmr.mixin.FallPose"}){
+   for(String n:new String[]{"net.minecraft.class_310","net.minecraft.class_1007","ru.gmr.GmrClient","ru.gmr.Combat","ru.gmr.Tester","ru.gmr.TesterScreen","ru.gmr.TalentScreen","ru.gmr.Skills","ru.gmr.SkillBook","ru.gmr.Radio","ru.gmr.StreetSound","ru.gmr.Favors","net.combat_roll.client.Keybindings","ru.gmr.Skyline","ru.gmr.DistantTraffic","ru.gmr.DistrictView","ru.gmr.Park","ru.gmr.RoadLine","ru.gmr.QuestLab","ru.gmr.Buses","ru.gmr.TramRenderer","ru.gmr.VehicleCollision","net.minecraft.class_591","ru.gmr.Cycles","ru.gmr.IslandRun","ru.gmr.CycleRenderer","ru.gmr.Traffic","ru.gmr.MapFix","ru.gmr.GmrClient$Person","ru.gmr.StreetCar","ru.gmr.Arrival","ru.gmr.Activity","ru.gmr.Handset","ru.gmr.Encounter","ru.gmr.CourierOutfit","ru.gmr.ImpactFX","ru.gmr.Slots","ru.gmr.StreetProps","ru.gmr.Phone","ru.gmr.mixin.FallPose"}){
     if(n.contains(".mixin."))continue;
     Class<?> c=Class.forName(n,false,loader);
     var ms=c.getDeclaredMethods();
     if(n.endsWith(".class_591")&&java.util.Arrays.stream(ms).noneMatch(m->m.getName().contains("gmr$ride")))throw new AssertionError("Missing ride pose injector");
+    if(n.endsWith(".class_310")&&java.util.Arrays.stream(ms).noneMatch(m->m.getName().contains("gmr$parkedDoor")))throw new AssertionError("Missing car interaction injector");
     System.out.println("linked "+n+" methods="+ms.length);
     if(n.endsWith(".class_1007")&&java.util.Arrays.stream(ms).noneMatch(m->m.getName().contains("gmr$lieDown")))throw new AssertionError("Missing fall injector");
     if(n.endsWith(".class_1007")&&java.util.Arrays.stream(ms).noneMatch(m->m.getName().contains("gmr$courierArm")))throw new AssertionError("Missing uniform injector");
@@ -130,6 +131,24 @@ public class Probe implements net.fabricmc.loader.api.entrypoint.PreLaunchEntryp
     var cpu=Class.forName("ru.gmr.Skyline",true,loader).getDeclaredMethod("build",boolean.class);
     cpu.setAccessible(true);cpu.invoke(null,true);
    }
+   Class<?> autosCls=Class.forName("ru.gmr.Autos",true,loader);
+   var catalog=autosCls.getDeclaredField("CATALOG");catalog.setAccessible(true);
+   if(((Object[])catalog.get(null)).length!=9)throw new AssertionError("Models");
+   Class<?> phoneClass=Class.forName("ru.gmr.Handset",true,loader);
+   var factory=phoneClass.getDeclaredConstructor(int.class);factory.setAccessible(true);
+   var titles=phoneClass.getDeclaredField("titles");titles.setAccessible(true);
+   String[] appNames=(String[])titles.get(null);
+   for(int page=13;page<=16;page++){
+    if(factory.newInstance(page)==null||appNames[page].isBlank())throw new AssertionError("Phone page");
+   }
+   var fareCls=Class.forName("ru.gmr.Autos$Fare",true,loader);
+   var ctor=fareCls.getDeclaredConstructors()[0];ctor.setAccessible(true);
+   var fare=ctor.newInstance(7,4,5,245,412,"Илья",true);
+   var trail=phoneClass.getDeclaredMethod("driveTrail",fareCls,int.class,int.class);trail.setAccessible(true);
+   var road=trail.invoke(null,fare,-143,953);
+   var points=road.getClass().getDeclaredMethod("points");points.setAccessible(true);
+   if(((int[])points.invoke(road)).length!=246)throw new AssertionError("Taxi GPS length");
+   System.out.println("9 cars, four phone pages and taxi GPS PASS");
    Class<?> panel=Class.forName("ru.gmr.Tester$Panel",true,loader);
    var initInfo=panel.getDeclaredConstructors()[0];initInfo.setAccessible(true);
    Object info=initInfo.newInstance(true,1,false,"Проверка","Завершить разговор",1,77,2,100,1,65,1,true,"",false);

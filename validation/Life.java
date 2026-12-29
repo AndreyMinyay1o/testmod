@@ -14,6 +14,54 @@ import com.mojang.authlib.GameProfile;
 import static ru.gmr.Story.Stage.*;
 public class Life implements DedicatedServerModInitializer {
  static Game game; static TestServer server; static ServerWorld w; static ServerPlayerEntity a,b;
+ static void cadence(Actor npc){
+  var c=game.combat;go(a,new BlockPos(0,151,1));var crowd=new ArrayList<Actor>();
+  for(int j=0;j<4;j++)crowd.add(Gmr.spawn(w,72,.5+j*.35,151,3.5));
+  int first=game.tick,last=-9999,bleed=-9999,blind=-9999,starts=0;
+  int[] prev={-9999,-9999,-9999,-9999};
+  for(int t=0;t<1200;t++){
+   game.tick++;a.setHealth(20);c.tick();
+   for(int j=0;j<4;j++){
+    var enemy=crowd.get(j);var state=c.states.get(enemy);int before=state==null?0:state.turn;
+    c.cast(enemy,a,j==3?11:j,-1);state=c.states.get(enemy);
+    if(state.turn>before){
+     check(game.tick-last>=100&&game.tick-prev[j]>=260,"crowded casts "+t);
+     if(state.move==0){check(game.tick-bleed>=260,"bottle chain");bleed=game.tick;}
+     if(state.move==1){check(game.tick-blind>=260,"blind chain");blind=game.tick;}
+     prev[j]=last=game.tick;starts++;
+    }
+   }
+  }
+  check(starts>=5&&starts<=12,"one minute group starts "+starts);
+  for(var e:crowd)e.discard();
+  log("4 enemies in 60s: "+starts+" specials, group gap and repeat control PASS");
+  c.clear();a.setHealth(20);a.clearStatusEffects();
+  for(int i=0;i<81;i++){game.tick++;c.tick();c.cast(npc,a,0,-1);}
+  var s=c.states.get(npc);check(s.running,"parry test");game.skills.stop(npc,10);
+  int due=s.next;check(due-game.tick>=260,"interrupted cooldown");
+  npc.stun=0;
+  for(int i=0;i<70;i++){game.tick++;c.tick();}
+  check(c.states.get(npc)==s,"cooldown reset out of combat");
+  while(game.tick<due-1){game.tick++;c.tick();c.cast(npc,a,0,-1);check(!s.running,"interrupted cast restarted");}
+  game.tick++;c.tick();c.cast(npc,a,0,-1);check(s.running,"stalled after cooldown");
+  int old=game.s.arc.enemy;
+  for(int phase=1;phase<=3;phase++){
+   c.clear();game.s.arc.enemy=phase==1?Arc.HEALTH[1]:phase==2?Arc.HEALTH[1]/2:1;
+   int count=0;last=-9999;
+   for(int t=0;t<1200;t++){
+    a.setHealth(20);game.tick++;c.tick();c.cast(npc,a,99,1);
+    var wind=c.states.get(npc);
+    if(wind.turn>count){
+     check(t>=60&&game.tick-last>=180-20*phase,"boss cadence");
+     check(wind.rest==180-20*phase&&wind.phase==phase,"boss delay");
+     last=game.tick;count++;
+    }
+   }
+   check(count>=4&&count<=9,"boss casts "+count);
+   log("Boss phase "+phase+" in 60s: "+count+" specials PASS");
+  }
+  game.s.arc.enemy=old;a.setHealth(20);a.clearStatusEffects();a.setVelocity(Vec3d.ZERO);npc.waitTicks=0;
+ }
  static void log(String s){System.out.println("[LIFE] "+s);}
  public void onInitializeServer(){
   try{
@@ -250,6 +298,113 @@ public class Life implements DedicatedServerModInitializer {
   log("Park "+CityView.LABEL+" "+rides+" rides / "+poses+" sample positions / "+blocked+" obstructed");
   check(blocked==0,"park clearance");
  }
+ static void fleetTest(){
+  Story old=game.s;game.s=new Story();game.s.stage=GASSIA;
+  var autos=game.autos;var id=a.getUuid();var uid=game.id(a);go(b,Game.START);
+  for(int x=-5;x<=5;x++)for(int z=-5;z<=42;z++){
+   int y=z<8?150:z<14?150:z<24?149:148;
+   for(int dy=145;dy<=154;dy++)w.setBlockState(new BlockPos(x,dy,z),(dy==y?(z>=8&&z<14?net.minecraft.block.Blocks.STONE_SLAB:net.minecraft.block.Blocks.STONE):net.minecraft.block.Blocks.AIR).getDefaultState());
+  }
+  go(a,new BlockPos(0,151,1));autos.action(a,"buy 0");check(game.s.autoMask==0,"free car");
+  game.s.grant(uid,450000);int money=game.s.balance(uid);
+  for(int i=0;i<9;i++){
+   autos.action(a,"buy "+i);autos.action(b,"buy "+i);
+   money-=Autos.CATALOG[i].price();check(game.s.balance(uid)==money,"double debit "+i);
+   check((autos.info(b).mask()&1<<i)!=0,"co-op garage");
+   go(a,new BlockPos(0,151,1));autos.action(a,"call "+i);
+   var ride=autos.rides.get(id);
+   check(ride!=null&&a.getVehicle()==ride.car&&ride.model==i,"call "+i);
+   if(i==0){
+    go(b,new BlockPos(2,151,1));game.interact(b,ride.car);
+    check(b.getVehicle()==ride.car,"passenger");
+    autos.input(b,1);check(ride.input==16,"passenger controls");
+   }
+   int time=0;
+   while(ride.car.getZ()<30&&++time<110){game.tick++;autos.input(a,1);autos.tick();}
+   check(time<110&&Math.abs(ride.car.getY()-149)<.1,"road steps "+i+" "+ride.car.getPos());
+   for(int k=0;k<15;k++){game.tick++;autos.input(a,16);autos.tick();}
+   check(ride.speed==0,"braking "+i);
+   for(int k=0;k<155&&ride.car.getZ()>4.5;k++){game.tick++;autos.input(a,2);autos.tick();}
+   check(ride.car.getZ()<=4.5&&Math.abs(ride.car.getY()-151)<.1,"uphill "+i+" "+ride.car.getPos());
+   if(i==0){
+    b.stopRiding();go(b,Game.START);
+    for(int k=0;k<10;k++){game.tick++;autos.input(a,2|8);autos.tick();}
+    check(ride.speed<0&&ride.car.getYaw()<0,"reverse steer");
+   }
+   a.stopRiding();autos.remove(id);
+  }
+  check(Game.JSON.fromJson(Game.JSON.toJson(game.s),Story.class).autoMask==511,"garage save");
+  log("9 car models, two players, debit, steering, braking, reverse, slab descent/ascent and ownership PASS");
+  for(int y=149;y<153;y++)for(int x=-4;x<5;x++)w.setBlockState(new BlockPos(x,y,34),net.minecraft.block.Blocks.STONE.getDefaultState());
+  go(a,new BlockPos(0,151,1));autos.action(a,"call 2");var r=autos.rides.get(id);
+  for(int t=0;t<74;t++){game.tick++;autos.input(a,1);autos.tick();}
+  check(r.car.getZ()>28&&r.car.getZ()<32.5,"tunnel through wall "+r.car.getZ());
+  a.stopRiding();autos.remove(id);log("Car wall collision PASS");
+  go(a,new BlockPos(2,151,1));
+  var ai=Gmr.spawn(w,16,.5,151,1.5);
+  var lane=new Traffic.Lane(new Vec3d[]{ai.getPos(),ai.getPos().add(0,0,1)},0,new byte[]{7,7});
+  var run=new Traffic.Run(ai,lane,0);game.traffic.active.add(run);
+  autos.enter(a,ai);check(a.getVehicle()==ai&&!autos.dash(a).driver(),"ride as passenger in traffic");
+  a.stopRiding();game.traffic.active.remove(run);ai.discard();log("AI taxi passenger PASS");
+  var space=VehicleCollision.spaces.stream().filter(s->Math.abs(s.pos().x)<800&&Math.abs(s.pos().z)<800&&s.yaw()%90==0).sorted(Comparator.comparingDouble(s->s.pos().squaredDistanceTo(Vec3d.ZERO))).toList();
+  VehicleCollision.Space picked=null;
+  for(var s:space.subList(0,Math.min(30,space.size()))){
+   var pos=s.pos();go(a,BlockPos.ofFloored(pos));
+   if(autos.surface(pos,s.yaw(),s.model(),null,a,s.id())==null)continue;
+   var side=Vec3d.fromPolar(0,s.yaw()+90).multiply(1.38);a.setPosition(pos.add(side));a.setOnGround(true);
+   if(!autos.visible(a,pos))continue;
+   picked=s;break;
+  }
+  check(picked!=null,"missing accessible parked car");
+  autos.action(a,"near");check(!autos.puzzles.containsKey(id),"no pick bypass");
+  autos.action(a,"pick");autos.action(a,"pick");check(autos.count(a)==2,"pick purchase");
+  var sight=VehicleCollision.aimed(a.getEyePos(),picked.pos().add(0,.84,0),Set.of());
+  check(sight!=null&&sight.id()==picked.id(),"door raycast");
+  check(VehicleCollision.aimed(a.getEyePos(),picked.pos().add(0,.84,0),Set.of(picked.id()))==null,"hidden door");
+  autos.action(a,"parked "+sight.id());var q=autos.puzzles.get(id);check(q!=null,"open puzzle");autos.solve(a,q.id(),q.pattern());check(!a.hasVehicle(),"puzzle too early");
+  game.tick+=55;autos.solve(a,q.id(),"xxxx");check(!a.hasVehicle()&&autos.count(a)==1,"wrong answer");
+  autos.action(a,"near");q=autos.puzzles.get(id);game.tick+=55;autos.solve(a,q.id(),q.pattern());
+  r=autos.rides.get(id);check(r!=null&&r.slot==q.slot()&&autos.missing.contains(q.slot()),"theft");
+  var stolen=VehicleCollision.spaces.get(q.slot());
+  var probe=Box.of(stolen.pos().add(0,.55,0),.15,.15,.15);
+  check(!VehicleCollision.parkedAt(probe,null),"parked ghost after theft");
+  autos.solve(a,q.id(),q.pattern());check(autos.rides.get(id)==r&&autos.count(a)==0,"replay");
+  a.stopRiding();autos.remove(id);check(VehicleCollision.parkedAt(probe,null),"parked restoration");
+  log("Street parking, item, wrong and correct puzzle, replay, parked collision restore PASS");
+  go(a,new BlockPos(0,151,1));autos.start(a);r=autos.rides.get(id);
+  check(r!=null&&r.fleet&&r.fare!=null,"taxi start");var f=r.fare;
+  int bal=game.s.balance(uid);
+  for(int i=0;i<2;i++){
+   var loc=r.fare.kerb();load(BlockPos.ofFloored(loc));r.car.setPosition(loc);r.car.updatePassengerPosition(a);
+   for(int t=0;t<21;t++){game.tick++;autos.tick();}
+   if(i==0)check(r.fare.aboard()&&r.customer.getVehicle()==r.car,"pickup");
+  }
+  check(game.s.balance(uid)==bal&&r.fare!=null,"no payment via teleport");
+  r.meters=f.distance();
+  for(int t=0;t<25;t++){game.tick++;autos.tick();}
+  check(r.fare==null&&r.customer==null&&game.s.balance(uid)==bal+f.price()*85/100&&game.s.taxiTrips==1,"drop off");
+  autos.start(a);check(r.fare!=null,"repeat");autos.action(a,"cancel");check(r.fare==null,"cancel");
+  log("Taxi passenger, location checks, meter, hire fee and single payout PASS");
+  a.stopRiding();autos.remove(id);
+  var order=new Autos.Fare(7,4,5,245,412,"Илья",false);
+  var entry=order.kerb();var exit=order.board().kerb();
+  for(int m=0;m<245;m+=14)load(BlockPos.ofFloored(entry.lerp(exit,m/245d)));
+  load(BlockPos.ofFloored(exit));go(a,BlockPos.ofFloored(entry));
+  a.setPosition(entry);a.setYaw((float)Math.toDegrees(Math.atan2(entry.x-exit.x,exit.z-entry.z)));
+  autos.action(a,"call 8");r=autos.rides.get(id);
+  check(r!=null&&!r.fleet,"taxi street spawn at "+entry);r.fare=order;
+  bal=game.s.balance(uid);
+  for(int t=0;t<21;t++){game.tick++;autos.tick();}
+  check(r.fare.aboard(),"city pickup");
+  for(int t=0;t<310&&r.car.getPos().distanceTo(exit)>6;t++){
+   game.tick++;autos.input(a,1);autos.tick();
+  }
+  for(int t=0;t<38;t++){game.tick++;autos.input(a,16);autos.tick();}
+  log("street drive actual "+r.car.getPos()+" target "+exit+" paid "+(game.s.balance(uid)-bal));
+  check(r.fare==null&&game.s.balance(uid)==bal+412&&game.s.taxiTrips==2,"city drop-off at "+r.car.getPos());
+  log("Taxi 245 m from School 46 to Detskiy Sad using W/brake only, own vehicle full fare PASS");
+  a.stopRiding();autos.reset();game.s=old;go(a,new BlockPos(0,151,1));go(b,Game.START);
+ }
  static void changes(){
   game.s=new Story();game.s.stage=EARN;game.s.garage.put(game.id(b),255);
   go(b,Game.START);go(a,new BlockPos(0,151,1));
@@ -269,6 +424,7 @@ public class Life implements DedicatedServerModInitializer {
    game.cycles.remove(a.getUuid());
   }
   log("8 cycles: full block, slab, fall, passenger and shared ownership PASS");
+  fleetTest();
   game.s.garage.clear();go(a,new BlockPos(0,151,1));var user=game.phone.account(a);
   check(user.join()&&user.accept(0),"courier setup");game.phone.action(a,"rent");check(a.hasVehicle()&&user.rented,"rental spawn");
   user.cancel();game.cycles.tick();check(!a.hasVehicle()&&!user.rented&&game.cycles.mask(a)==0,"cancel rental");
@@ -294,16 +450,25 @@ public class Life implements DedicatedServerModInitializer {
   for(int t=0;t<70;t++)a.tick();var npc=Gmr.spawn(w,72,.5,151,3.5);
   for(int id=0;id<2;id++){
    a.hurtTime=0;a.timeUntilRegen=0;float hp=a.getHealth();game.combat.clear();
-   for(int t=0;t<66;t++){game.tick++;game.combat.cast(npc,a,id,-1);}
+   int delay=Combat.opening(id,-1);check(delay>=80&&delay<=120,"street delay");
+   for(int t=0;t<delay+50;t++){
+    game.tick++;game.combat.tick();game.combat.cast(npc,a,id,-1);
+    var state=game.combat.states.get(npc);
+    if(t<delay)check(!state.running&&state.turn==0,"premature cast");
+    if(t==delay)check(state.running&&state.turn==1,"missing opener");
+   }
+   var state=game.combat.states.get(npc);
+   check(state.turn==1&&!state.running&&state.rest>=260&&state.rest<=340,"street recovery");
    check(hp>a.getHealth(),"no special damage "+id+" hp "+hp+" cansee "+npc.canSee(a)+" grazes "+game.combat.states.get(npc).grazed+" immunity "+a.getAbilities().invulnerable);
    if(id==0)check(game.combat.wounds.containsKey(a.getUuid()),"no bleed");
    else check(a.hasStatusEffect(net.minecraft.entity.effect.StatusEffects.BLINDNESS),"no blind");
   }
   game.combat.clear();a.clearStatusEffects();a.setHealth(20);a.hurtTime=0;a.timeUntilRegen=0;
   go(a,new BlockPos(0,151,1));
-  for(int t=0;t<66;t++){game.tick++;if(t==42)a.setPosition(5.5,151,1.5);game.combat.cast(npc,a,0,-1);}
+  int opening=Combat.opening(0,-1);
+  for(int t=0;t<opening+50;t++){game.tick++;game.combat.tick();if(t==opening+20)a.setPosition(5.5,151,1.5);game.combat.cast(npc,a,0,-1);}
   check(a.getHealth()==20&&game.combat.wounds.isEmpty(),"bottle dodge");
-  game.combat.clear();skills(npc);npc.discard();a.clearStatusEffects();a.setHealth(20);
+  game.combat.clear();cadence(npc);game.combat.clear();skills(npc);npc.discard();a.clearStatusEffects();a.setHealth(20);
   int distinct=0;var unique=new HashSet<String>();
   for(int j=0;j<107;j++){
     String base=Combat.BASE[j%11],tail=Combat.END[j/11];

@@ -137,7 +137,7 @@ final class QuestLab {
     }else remember(g,p);
    }
    for(var p:g.players()){g.district.close(p);p.stopRiding();}
-   g.skills.clear();g.favors.clear();g.combat.clear();g.chapter.clear();g.transit.clear();g.island.clear();g.cycles.reset();g.phone.clear();g.encounters.reset();
+   g.skills.clear();g.favors.clear();g.combat.clear();g.chapter.clear();g.transit.clear();g.island.clear();g.cycles.reset();g.autos.reset();g.phone.clear();g.encounters.reset();
    for(int i=0;i<6;i++)g.remove(i);
    Arrays.fill(g.hitDelay,0);g.attackAt.clear();g.lastFrame.clear();g.greeted=g.reunionAlert=false;
    g.quiet=g.tick+50;g.lastPage=g.tick;g.retreat=0;

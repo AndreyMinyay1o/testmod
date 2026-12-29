@@ -24,7 +24,7 @@ import org.lwjgl.glfw.GLFW;
 public class GmrClient implements ClientModInitializer {
  static final int PAPER=0xFFFFF2DF,GOLD=0xFFFFC45B,MINT=0xFF76E4BD,GREY=0xFFBAC7CC,PANEL=0xEE121C28;
  static Gmr.Frame f;
- static KeyBinding key,mobile,sense,talents,lab;
+ static KeyBinding key,mobile,sense,talents,lab,car;
  static KeyBinding[] moves=new KeyBinding[3];
  static final Gson JSON=new Gson();
  static MinecraftClient mc(){return MinecraftClient.getInstance();}
@@ -32,6 +32,7 @@ public class GmrClient implements ClientModInitializer {
  static class Person extends BipedEntityRenderer<Actor,PlayerEntityModel<Actor>> {
   final java.util.Map<Integer,PlayerEntityModel<Actor>> looks=new java.util.HashMap<>();
   @Override public void render(Actor actor,float yaw,float dt,MatrixStack m,VertexConsumerProvider b,int light){
+   if(actor.getVehicle() instanceof Actor vehicle&&vehicle.getType()==Gmr.CAR)return;
    int skin=Actor.texture(actor.style());
    model=looks.computeIfAbsent(skin,Wardrobe::make);
    model.sneaking=actor.isSneaking()&&actor.style()!=0;
@@ -60,6 +61,7 @@ public class GmrClient implements ClientModInitializer {
   key=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gmr.journal",GLFW.GLFW_KEY_G,"category.gmr"));
   sense=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gmr.senseH",GLFW.GLFW_KEY_H,"category.gmr"));
   mobile=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gmr.mobile",GLFW.GLFW_KEY_V,"category.gmr"));
+  car=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gmr.car",GLFW.GLFW_KEY_B,"category.gmr"));
   lab=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gmr.tester",GLFW.GLFW_KEY_F8,"category.gmr"));
   ClientPlayNetworking.registerGlobalReceiver(Gmr.Lab.ID,(msg,ctx)->{
    var v=JSON.fromJson(msg.json(),Tester.Panel.class);ctx.client().execute(()->TesterScreen.receive(v));
@@ -77,15 +79,15 @@ public class GmrClient implements ClientModInitializer {
   });
   ClientPlayNetworking.registerGlobalReceiver(Gmr.Sync.ID,(packet,ctx)->{
    Gmr.Frame incoming=JSON.fromJson(packet.json(),Gmr.Frame.class);
-   ctx.client().execute(()->{f=incoming;VehicleCollision.client=true;Skyline.enter(ctx.client());});
+   ctx.client().execute(()->{f=incoming;VehicleCollision.clientMissing=java.util.Set.copyOf(f.dash().hidden());VehicleCollision.client=true;Skyline.enter(ctx.client());});
   });
   ClientPlayNetworking.registerGlobalReceiver(Gmr.Window.ID,(msg,ctx)->{
    var data=JSON.fromJson(msg.json(),District.Panel.class);
    ctx.client().execute(()->Activity.update(data));
   });
-  ClientPlayConnectionEvents.DISCONNECT.register((h,c)->{Skyline.leave(c);VehicleCollision.client=false;f=null;Handset.reset();ImpactFX.dots.clear();});
+  ClientPlayConnectionEvents.DISCONNECT.register((h,c)->{Skyline.leave(c);VehicleCollision.client=false;VehicleCollision.clientMissing=java.util.Set.of();f=null;Handset.reset();ImpactFX.dots.clear();});
   ClientTickEvents.END_CLIENT_TICK.register(c->{
-   Radio.tick(c,f);
+   Radio.tick(c,f);Handset.camera(c);
    if(c.currentScreen instanceof net.minecraft.client.gui.screen.TitleScreen && c.world==null && c.getOverlay()==null){c.setScreen(new Arrival());return;}
    if(c.player==null||f==null)return;
    CycleRenderer.controls(c);ImpactFX.tick();
@@ -100,6 +102,7 @@ public class GmrClient implements ClientModInitializer {
    }else if(c.currentScreen instanceof Pages book && book.dialog!=(f.line()>=0)){
     c.setScreen(f.line()>=0?new Pages(true):null);
    }
+   while(car.wasPressed())if(c.currentScreen==null&&f.line()<0){if(!useParked())Handset.send("auto near");}
    while(lab.wasPressed())if(c.currentScreen==null||c.currentScreen instanceof Pages)TesterScreen.send("open");
    while(talents.wasPressed())if(c.currentScreen==null&&f.line()<0)c.setScreen(new TalentScreen());
    for(int i=0;i<3;i++)while(moves[i].wasPressed())if(c.currentScreen==null&&f.line()<0)Handset.send("skill use "+i);
@@ -147,8 +150,29 @@ public class GmrClient implements ClientModInitializer {
   String dir=new String[]{"ВПЕРЁД","ВПЕРЁД ВПРАВО","НАПРАВО","НАЗАД ВПРАВО","НАЗАД","НАЗАД ВЛЕВО","НАЛЕВО","ВПЕРЁД ВЛЕВО"}[Math.floorMod((int)Math.round(a/45),8)];
   return Math.hypot(dx,dz)<3?"ТЫ НА МЕСТЕ":dir+"  "+Math.round(Math.hypot(dx,dz))+" м";
  }
+ static VehicleCollision.Space pointedCar(){
+  var c=mc();var p=c.player;
+  if(f==null||p==null||c.currentScreen!=null||p.hasVehicle()||p.isSpectator()||p.isSneaking()||f.line()>=0||knocked(p.getUuidAsString()))return null;
+  var eye=p.getEyePos();double reach=4.4;
+  if(c.crosshairTarget!=null&&c.crosshairTarget.getType()!=net.minecraft.util.hit.HitResult.Type.MISS)reach=Math.min(reach,eye.distanceTo(c.crosshairTarget.getPos()));
+  var s=VehicleCollision.aimed(eye,eye.add(p.getRotationVec(1).multiply(reach)),VehicleCollision.clientMissing);
+  return s!=null&&p.squaredDistanceTo(s.pos())<20?s:null;
+ }
+ static int nextDoor;
+ public static boolean useParked(){
+  var s=pointedCar();if(s==null)return false;
+  int tick=mc().player.age;
+  if(tick>=nextDoor||nextDoor>tick+9){Handset.send("auto parked "+s.id());nextDoor=tick+9;}
+  return true;
+ }
  static void hud(DrawContext d){
-  Handset.directions(d);TalentScreen.hudSkills(d);
+  var spot=pointedCar();
+  if(spot!=null){
+   String msg=Autos.CATALOG[spot.model()].name()+"  ·  ПКМ / "+car.getBoundKeyLocalizedText().getString()+"  ·  Отмычка";
+   int x=d.getScaledWindowWidth()/2,y=d.getScaledWindowHeight()/2+18,rx=mc().textRenderer.getWidth(msg)/2+7;
+   d.fill(x-rx,y-4,x+rx,y+12,PANEL);center(d,msg,x,y,GOLD);
+  }
+  Handset.directions(d);TalentScreen.hudSkills(d);Handset.dashboard(d);
   if(!f.training().isEmpty()){
    int t=f.trainTime(),x=8,y=d.getScaledWindowHeight()-52;
    int color=t>200?MINT:t==0?GOLD:GREY;

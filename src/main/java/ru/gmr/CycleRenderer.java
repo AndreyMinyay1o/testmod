@@ -28,7 +28,7 @@ public final class CycleRenderer extends EntityRenderer<Actor> {
  static int lastId=-1,previousFlags=-1;static float lastHeading;
  static void controls(MinecraftClient c){
   var p=c.player;
-  if(!(p.getVehicle() instanceof Actor a)||a.getType()!=Gmr.CYCLE){lastId=-1;return;}
+  if(!(p.getVehicle() instanceof Actor a)||a.getType()!=Gmr.CYCLE&&a.getType()!=Gmr.CAR){lastId=-1;return;}
   if(lastId==a.getId()){
    float turn=MathHelper.wrapDegrees(a.getYaw()-lastHeading);
    if(Math.abs(turn)<65){p.setYaw(p.getYaw()+turn);p.prevYaw+=turn;}

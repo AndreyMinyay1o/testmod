@@ -65,7 +65,7 @@ public final class Gmr implements ModInitializer {
   public Id<Press> getId(){return ID;}
  }
  public record Frame(String goal,int respect,int power,int money,int step,int line,int count,int serial,
-   String speaker,String words,String leader,boolean control,int x,int y,int z,int bins,int remaining,String training,int trainTime,String tip,java.util.Map<String,Integer> down,Phone.Goal delivery,java.util.List<String> couriers,java.util.List<String> carriers,SkillBook.View skills){}
+   String speaker,String words,String leader,boolean control,int x,int y,int z,int bins,int remaining,String training,int trainTime,String tip,java.util.Map<String,Integer> down,Phone.Goal delivery,java.util.List<String> couriers,java.util.List<String> carriers,SkillBook.View skills,Autos.Dash dash){}
  public static Actor spawn(net.minecraft.server.world.ServerWorld w,int kind,double x,double y,double z){
   Actor a=new Actor((kind>=90&&kind<=98||kind>=200)?TRAM:kind>=12&&kind<21?CAR:kind==99||kind>=21&&kind<=29?CYCLE:PERSON,w);a.skin(kind);a.refreshPositionAndAngles(x,y,z,0,0);
   if(!w.spawnEntity(a))return null;
@@ -85,7 +85,7 @@ public final class Gmr implements ModInitializer {
    if(game!=null){
     String data=msg.json();
     if(data.startsWith("pedal ")&&data.length()<=8){
-     try{game.cycles.input(ctx.player(),Integer.parseInt(data.substring(6)));}catch(NumberFormatException ignored){}
+     try{int buttons=Integer.parseInt(data.substring(6));game.cycles.input(ctx.player(),buttons);game.autos.input(ctx.player(),buttons);}catch(NumberFormatException ignored){}
     }else game.phone.action(ctx.player(),data);
    }
   });

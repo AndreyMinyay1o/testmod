@@ -1,5 +1,5 @@
 {
- "schemaVersion": 1, "id":"gmr","version":"1.4.1",
+ "schemaVersion": 1, "id":"gmr","version":"1.4.2",
  "name":"Выжить на Гидрострое · Standard",
  "description":"Кооперативная история на улицах Краснодара. Четыре главы и история на пляже. Встроенный город, трамваи, магазины и три слота.",
  "authors":["GMR"], "environment":"*","icon":"assets/gmr/icon.png",
