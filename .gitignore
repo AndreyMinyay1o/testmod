@@ -1,0 +1,20 @@
+.gradle/
+build/
+run/
+.idea/
+.vscode/
+*.iml
+*.log
+*.tmp
+.env
+out/
+.DS_Store
+__pycache__/
+
+# Large assets from GitHub Releases, see assets.list
+/libs/
+/src/ultra/resources/
+/src/main/resources/*
+/docs/preview/
+/docs/map/
+/testmod-*-source.zip

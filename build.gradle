@@ -1,0 +1,73 @@
+plugins {
+    id 'fabric-loom' version '1.9.2'
+}
+
+group = 'ru.gmr'
+version = '1.4.1'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.6+1.21.1'
+    modImplementation files('libs/combat-roll.jar', 'libs/playeranimator.jar', 'libs/cloth-config.jar')
+    include files('libs/combat-roll.jar', 'libs/playeranimator.jar', 'libs/cloth-config.jar')
+    include 'net.fabricmc.fabric-api:fabric-api:0.116.6+1.21.1'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.register('checkStory', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ru.gmr.TestStory'
+    enableAssertions = true
+}
+check.dependsOn checkStory
+
+
+def ultra = providers.gradleProperty('ultra').map { it.toBoolean() }.getOrElse(false)
+def profile = ultra ? 'Ultra' : 'Standard'
+if (ultra) {
+    sourceSets.main.resources.srcDir('src/ultra/resources')
+}
+
+processResources {
+    inputs.property('profile', profile)
+    filteringCharset = 'UTF-8'
+    filesMatching('fabric.mod.json') {
+        filter { line -> line.replace('· Standard', '· ' + profile) }
+    }
+}
+
+jar {
+    from('docs') { into 'gmr-docs' }
+    from('src/main/java') { into 'gmr-docs/source/src/main/java' }
+    from('src/test/java') { into 'gmr-docs/source/src/test/java' }
+}
+
+remapJar {
+    archiveFileName = "testmod-0.5.1-" + profile + ".jar"
+}
+
+['TestArc','TestSlots'].each { suite ->
+    def checkRun = tasks.register('run' + suite, JavaExec) {
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = 'ru.gmr.' + suite
+        enableAssertions = true
+    }
+    check.dependsOn checkRun
+}

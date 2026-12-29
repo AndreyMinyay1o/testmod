@@ -1,0 +1,3002 @@
+{
+ "voice_00": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_00",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_01": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_01",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_02": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_02",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_03": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_03",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_04": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_04",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_05": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_05",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_06": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_06",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_07": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_07",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_08": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_08",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_09": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_09",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_10": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_10",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_11": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_11",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_12": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_12",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_13": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_13",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_14": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_14",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_15": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_15",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_16": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_16",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_17": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_17",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_18": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_18",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_19": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_19",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_20": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_20",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_21": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_21",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_22": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_22",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_23": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_23",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_24": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_24",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_25": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_25",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_26": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_26",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_27": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_27",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_28": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_28",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_29": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_29",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_30": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_30",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_31": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_31",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_32": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_32",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_33": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_33",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_34": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_34",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "voice_35": {
+  "sounds": [
+   {
+    "name": "gmr:yard/voice_35",
+    "attenuation_distance": 15
+   }
+  ]
+ },
+ "talk.g000": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g000",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g002": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g002",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g003": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g003",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g004": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g004",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g013": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g013",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g014": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g014",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g015": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g015",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g020": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g020",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g021": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g021",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g022": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g022",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g023": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g023",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g025": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g025",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g027": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g027",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g028": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g028",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g029": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g029",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g030": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g030",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g032": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g032",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g033": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g033",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g034": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g034",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g035": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g035",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g040": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g040",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g042": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g042",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g043": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g043",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g045": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g045",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g046": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g046",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g047": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g047",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g048": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g048",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g050": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g050",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g051": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g051",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g053": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g053",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g054": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g054",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g055": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g055",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g108": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g108",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g110": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g110",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g111": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g111",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g112": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g112",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g113": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g113",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g115": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g115",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g116": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g116",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g118": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g118",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g122": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g122",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g124": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g124",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g135": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g135",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g137": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g137",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g139": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g139",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g140": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g140",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g142": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g142",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g149": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g149",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g151": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g151",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g155": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g155",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g161": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g161",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g165": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g165",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g167": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g167",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g249": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g249",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g250": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g250",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g251": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g251",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g252": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g252",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g253": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g253",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g254": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g254",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g255": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g255",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g256": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g256",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g257": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g257",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g001": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g001",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g005": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g005",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g007": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g007",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g009": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g009",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g010": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g010",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g012": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g012",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g017": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g017",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g019": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g019",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g024": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g024",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g026": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g026",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g031": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g031",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g037": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g037",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g039": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g039",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g041": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g041",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g044": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g044",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g052": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g052",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g057": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g057",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g060": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g060",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g063": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g063",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g066": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g066",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g069": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g069",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g076": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g076",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g079": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g079",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g082": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g082",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g085": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g085",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g088": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g088",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g091": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g091",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g094": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g094",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g097": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g097",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g100": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g100",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g103": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g103",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g106": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g106",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g109": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g109",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g114": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g114",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g117": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g117",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g125": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g125",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g128": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g128",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g132": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g132",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g136": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g136",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g138": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g138",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g141": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g141",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g144": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g144",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g147": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g147",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g150": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g150",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g153": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g153",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g157": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g157",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g159": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g159",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g163": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g163",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g006": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g006",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g008": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g008",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g011": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g011",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g262": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g262",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g263": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g263",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g264": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g264",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g016": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g016",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g018": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g018",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g056": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g056",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g058": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g058",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g071": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g071",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g078": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g078",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g080": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g080",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g093": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g093",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g095": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g095",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g119": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g119",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g127": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g127",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g130": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g130",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g143": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g143",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g145": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g145",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g216": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g216",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g217": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g217",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g218": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g218",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g219": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g219",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g220": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g220",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g221": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g221",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g222": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g222",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g223": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g223",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g036": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g036",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g038": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g038",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g049": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g049",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g191": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g191",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g192": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g192",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g193": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g193",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g194": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g194",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g195": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g195",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g196": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g196",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g197": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g197",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g198": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g198",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g199": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g199",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g200": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g200",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g201": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g201",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g202": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g202",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g203": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g203",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g204": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g204",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g205": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g205",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g206": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g206",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g207": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g207",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g208": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g208",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g209": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g209",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g210": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g210",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g211": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g211",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g212": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g212",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g213": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g213",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g214": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g214",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g215": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g215",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g258": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g258",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g259": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g259",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g260": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g260",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g261": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g261",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g059": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g059",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g061": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g061",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g072": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g072",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g087": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g087",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g089": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g089",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g102": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g102",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g104": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g104",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g123": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g123",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g129": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g129",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g180": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g180",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g181": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g181",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g182": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g182",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g183": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g183",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g184": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g184",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g185": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g185",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g186": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g186",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g187": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g187",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g188": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g188",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g189": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g189",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g190": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g190",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g062": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g062",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g064": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g064",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g073": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g073",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g084": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g084",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g086": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g086",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g099": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g099",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g101": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g101",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g224": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g224",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g225": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g225",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g226": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g226",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g227": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g227",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g228": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g228",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g229": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g229",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g230": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g230",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g231": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g231",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g232": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g232",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g065": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g065",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g067": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g067",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g074": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g074",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g126": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g126",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g131": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g131",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g133": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g133",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g134": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g134",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g243": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g243",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g244": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g244",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g245": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g245",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g246": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g246",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g247": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g247",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g248": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g248",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g068": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g068",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g070": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g070",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g075": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g075",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g077": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g077",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g081": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g081",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g083": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g083",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g096": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g096",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g098": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g098",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g120": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g120",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g146": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g146",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g148": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g148",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g168": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g168",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g169": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g169",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g170": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g170",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g171": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g171",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g172": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g172",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g173": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g173",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g174": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g174",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g175": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g175",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g176": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g176",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g177": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g177",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g178": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g178",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g179": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g179",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g090": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g090",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g092": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g092",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g105": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g105",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g107": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g107",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g121": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g121",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g233": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g233",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g234": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g234",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g235": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g235",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g236": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g236",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g237": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g237",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g238": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g238",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g239": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g239",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g240": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g240",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g241": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g241",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g242": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g242",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g152": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g152",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g154": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g154",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g156": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g156",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g158": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g158",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g160": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g160",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g162": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g162",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g164": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g164",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g166": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g166",
+    "stream": true
+   }
+  ]
+ },
+ "radio.eto1": {
+  "sounds": [
+   {
+    "name": "gmr:radio/eto1",
+    "stream": true
+   }
+  ]
+ },
+ "radio.eto2": {
+  "sounds": [
+   {
+    "name": "gmr:radio/eto2",
+    "stream": true
+   }
+  ]
+ },
+ "radio.lyubit1": {
+  "sounds": [
+   {
+    "name": "gmr:radio/lyubit1",
+    "stream": true
+   }
+  ]
+ },
+ "radio.lyubit2": {
+  "sounds": [
+   {
+    "name": "gmr:radio/lyubit2",
+    "stream": true
+   }
+  ]
+ },
+ "radio.boss0": {
+  "sounds": [
+   {
+    "name": "gmr:radio/boss0",
+    "stream": true
+   }
+  ]
+ },
+ "radio.boss1": {
+  "sounds": [
+   {
+    "name": "gmr:radio/boss1",
+    "stream": true
+   }
+  ]
+ },
+ "radio.boss2": {
+  "sounds": [
+   {
+    "name": "gmr:radio/boss2",
+    "stream": true
+   }
+  ]
+ },
+ "radio.boss3": {
+  "sounds": [
+   {
+    "name": "gmr:radio/boss3",
+    "stream": true
+   }
+  ]
+ },
+ "radio.boss4": {
+  "sounds": [
+   {
+    "name": "gmr:radio/boss4",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g265": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g265",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g266": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g266",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g267": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g267",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g268": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g268",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g269": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g269",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g270": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g270",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g271": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g271",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g272": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g272",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g273": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g273",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g274": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g274",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g275": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g275",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g276": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g276",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g277": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g277",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g278": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g278",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g279": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g279",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g280": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g280",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g281": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g281",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g282": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g282",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g283": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g283",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g284": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g284",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g285": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g285",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g286": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g286",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g287": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g287",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g288": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g288",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g289": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g289",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g290": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g290",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g291": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g291",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g292": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g292",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g293": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g293",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g294": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g294",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g295": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g295",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g296": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g296",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g297": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g297",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g298": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g298",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g299": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g299",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g300": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g300",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g301": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g301",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g302": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g302",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g303": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g303",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g304": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g304",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g305": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g305",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g306": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g306",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g307": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g307",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g308": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g308",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g309": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g309",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g310": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g310",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g311": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g311",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g312": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g312",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g313": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g313",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g314": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g314",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g315": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g315",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g316": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g316",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g317": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g317",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g318": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g318",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g319": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g319",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g320": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g320",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g321": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g321",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g322": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g322",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g323": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g323",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g324": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g324",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g325": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g325",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g326": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g326",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g327": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g327",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g328": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g328",
+    "stream": true
+   }
+  ]
+ },
+ "talk.g329": {
+  "sounds": [
+   {
+    "name": "gmr:talk/g329",
+    "stream": true
+   }
+  ]
+ }
+}

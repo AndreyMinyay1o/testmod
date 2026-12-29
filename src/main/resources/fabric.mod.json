@@ -1,0 +1,9 @@
+{
+ "schemaVersion": 1, "id":"gmr","version":"1.4.1",
+ "name":"Выжить на Гидрострое · Standard",
+ "description":"Кооперативная история на улицах Краснодара. Четыре главы и история на пляже. Встроенный город, трамваи, магазины и три слота.",
+ "authors":["GMR"], "environment":"*","icon":"assets/gmr/icon.png",
+ "entrypoints":{"main":["ru.gmr.Gmr"],"server":["ru.gmr.ServerMap"],"client":["ru.gmr.GmrClient"]},
+ "mixins":["gmr.common.mixins.json",{"config":"gmr.client.mixins.json","environment":"client"}],
+ "depends":{"combat_roll":">=2.0.6","cloth-config":">=15.0.0","playeranimator":">=2.0.4","fabricloader":">=0.16.14","minecraft":"1.21.1","java":">=21","fabric-api":">=0.116.6"}
+}
